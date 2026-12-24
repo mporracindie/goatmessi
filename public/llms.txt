@@ -4,7 +4,7 @@
 
 Site: https://todoslosgolesdemessi.com
 Language: Spanish (primary), English (UI toggle)
-Updated: 2026-10-07
+Updated: 2026-12-24
 
 ## Key facts
 
@@ -21,6 +21,7 @@ Updated: 2026-10-07
 - Scrollable goal feed: https://todoslosgolesdemessi.com/feed
 - Filterable goals table: https://todoslosgolesdemessi.com/table
 - Goal charts (grafiquitos): https://todoslosgolesdemessi.com/grafiquitos
+- Projects (proyectos): https://todoslosgolesdemessi.com/proyectos
 - Individual goal pages: https://todoslosgolesdemessi.com/goal/{number} (1–932)
 - Sitemap: https://todoslosgolesdemessi.com/sitemap.xml
 - Open Graph image: https://todoslosgolesdemessi.com/og.png

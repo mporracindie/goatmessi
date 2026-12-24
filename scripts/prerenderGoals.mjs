@@ -20,7 +20,7 @@ const escapeHtml = (value) =>
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
 
-const replaceMeta = (html, { title, description, url, jsonLd, noscript }) => {
+const replaceMeta = (html, { title, description, url, jsonLd, noscript, type = 'video.other' }) => {
   let next = html;
   next = next.replace(/<title>[^<]*<\/title>/, `<title>${escapeHtml(title)}</title>`);
   next = next.replace(
@@ -45,7 +45,7 @@ const replaceMeta = (html, { title, description, url, jsonLd, noscript }) => {
   );
   next = next.replace(
     /<meta\s+property="og:type"\s+content="[^"]*"\s*\/>/,
-    `<meta property="og:type" content="video.other" />`,
+    `<meta property="og:type" content="${escapeHtml(type)}" />`,
   );
   next = next.replace(
     /<meta\s+property="og:image:alt"\s+content="[^"]*"\s*\/>/,
@@ -123,4 +123,77 @@ for (const goal of goals) {
   written += 1;
 }
 
-console.log(`Prerendered ${written} goal pages into dist/goal/{n}/`);
+const projects = [
+  {
+    name: 'Fischer Store Escobar',
+    url: 'https://fischerstoreescobar.com.ar/',
+    description: 'Tienda oficial Fischer en Escobar.',
+  },
+  {
+    name: 'FinSync',
+    url: 'https://finsync.ar/',
+    description: 'Software de gestión de operaciones financieras.',
+  },
+  {
+    name: 'AdivinAR',
+    url: 'https://adivinar.app/',
+    description: 'Juego tipo Akinator de famosos argentinos.',
+  },
+  {
+    name: 'porracin.com',
+    url: 'https://porracin.com/',
+    description: 'Sitio personal de Marco Porracin.',
+  },
+  {
+    name: 'FinUp',
+    url: 'https://finup.ar/',
+    description: 'Gestión de créditos simplificada.',
+  },
+];
+const projectsUrl = `${SITE_URL}/proyectos`;
+const projectsTitle = 'Proyectos — Todos los goles de Messi';
+const projectsDescription =
+  'Otros sitios y proyectos de Marco Porracin: Fischer Store Escobar, FinSync, AdivinAR, porracin.com y FinUp.';
+const projectsJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Proyectos',
+  description: projectsDescription,
+  inLanguage: 'es',
+  url: projectsUrl,
+  mainEntity: {
+    '@type': 'ItemList',
+    itemListElement: projects.map((project, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: project.name,
+      url: project.url,
+    })),
+  },
+};
+const projectsNoscript = `      <main>
+        <h1>Proyectos</h1>
+        <p>${escapeHtml(projectsDescription)}</p>
+        <ul>
+${projects
+  .map(
+    (project) =>
+      `          <li><a href="${escapeHtml(project.url)}">${escapeHtml(project.name)}</a> — ${escapeHtml(project.description)}</li>`,
+  )
+  .join('\n')}
+        </ul>
+        <p><a href="${SITE_URL}/">Volver al archivo de goles de Messi</a></p>
+      </main>`;
+const projectsHtml = replaceMeta(indexHtml, {
+  title: projectsTitle,
+  description: projectsDescription,
+  url: projectsUrl,
+  jsonLd: projectsJsonLd,
+  noscript: projectsNoscript,
+  type: 'website',
+});
+mkdirSync(join(dist, 'proyectos'), { recursive: true });
+writeFileSync(join(dist, 'proyectos/index.html'), projectsHtml);
+written += 1;
+
+console.log(`Prerendered ${written} pages into dist/`);

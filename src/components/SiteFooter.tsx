@@ -28,6 +28,12 @@ const SiteFooter: React.FC = () => {
             <Link to="/grafiquitos">{t('home.browseCharts')}</Link>
           </>
         ) : null}
+        {pathname !== '/proyectos' ? (
+          <>
+            {' · '}
+            <Link to="/proyectos">{t('common.projects')}</Link>
+          </>
+        ) : null}
       </p>
     </footer>
   );
