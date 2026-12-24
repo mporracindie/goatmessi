@@ -136,16 +136,27 @@ export const translations = {
       competitionDescription: 'Where the goals came from — leagues, cups, and internationals.',
       unknownType: 'Unclassified',
     },
+    proyectos: {
+      kicker: 'Projects',
+      title: 'Proyectos',
+      subtitle: 'Other sites and projects by Marco Porracin.',
+      note: 'Links open in a new tab.',
+      backHome: 'Back to home',
+    },
     common: {
       language: 'Language',
       english: 'English',
       spanish: 'Español',
       clear: 'Clear',
       builtBy: 'Built by',
+      projects: 'Proyectos',
       archiveBlurb:
         "Video archive of Lionel Messi's career goals (Barcelona, Argentina, PSG, Inter Miami).",
     },
     seo: {
+      proyectosTitle: 'Proyectos — Todos los goles de Messi',
+      proyectosDescription:
+        'Otros sitios y proyectos de Marco Porracin: Fischer Store Escobar, FinSync, AdivinAR, porracin.com y FinUp.',
       feedTitle: "Messi goals feed — watch every goal",
       feedDescription:
         "Scroll Lionel Messi's full goal archive in a vertical feed. Jump to any clip from the complete career collection.",
@@ -314,16 +325,27 @@ export const translations = {
       competitionDescription: 'De dónde salieron los goles — ligas, copas e internacionales.',
       unknownType: 'Sin clasificar',
     },
+    proyectos: {
+      kicker: 'Proyectos',
+      title: 'Proyectos',
+      subtitle: 'Otros sitios y proyectos de Marco Porracin.',
+      note: 'Los enlaces se abren en una nueva pestaña.',
+      backHome: 'Volver al inicio',
+    },
     common: {
       language: 'Idioma',
       english: 'English',
       spanish: 'Español',
       clear: 'Limpiar',
       builtBy: 'Hecho por',
+      projects: 'Proyectos',
       archiveBlurb:
         'Archivo en video de los goles de Lionel Messi (Barcelona, Argentina, PSG, Inter Miami).',
     },
     seo: {
+      proyectosTitle: 'Proyectos — Todos los goles de Messi',
+      proyectosDescription:
+        'Otros sitios y proyectos de Marco Porracin: Fischer Store Escobar, FinSync, AdivinAR, porracin.com y FinUp.',
       feedTitle: 'Feed de goles de Messi — mirá todos',
       feedDescription:
         'Recorré el archivo completo de goles de Lionel Messi en un feed vertical. Saltá a cualquier clip de su carrera.',

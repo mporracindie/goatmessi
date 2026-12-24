@@ -22,6 +22,7 @@ const urls = [
   { loc: `${SITE_URL}/feed`, changefreq: 'weekly', priority: '0.8' },
   { loc: `${SITE_URL}/table`, changefreq: 'weekly', priority: '0.8' },
   { loc: `${SITE_URL}/grafiquitos`, changefreq: 'weekly', priority: '0.8' },
+  { loc: `${SITE_URL}/proyectos`, changefreq: 'monthly', priority: '0.5' },
 ];
 
 for (const goal of goals) {
@@ -72,6 +73,7 @@ Updated: ${today}
 - Scrollable goal feed: ${SITE_URL}/feed
 - Filterable goals table: ${SITE_URL}/table
 - Goal charts (grafiquitos): ${SITE_URL}/grafiquitos
+- Projects (proyectos): ${SITE_URL}/proyectos
 - Individual goal pages: ${SITE_URL}/goal/{number} (1–${count})
 - Sitemap: ${SITE_URL}/sitemap.xml
 - Open Graph image: ${SITE_URL}/og.png

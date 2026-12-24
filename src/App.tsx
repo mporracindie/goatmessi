@@ -14,6 +14,7 @@ import Random from './views/Random';
 import Feed from './views/Feed';
 import GoalsTable from './views/GoalsTable';
 import Grafiquitos from './views/Grafiquitos';
+import Proyectos from './views/Proyectos';
 import { BrowserRouter } from 'react-router-dom';
 
 const AppShell: React.FC = () => {
@@ -35,6 +36,7 @@ const AppShell: React.FC = () => {
             <Route path="/feed" element={<Feed />} />
             <Route path="/table" element={<GoalsTable />} />
             <Route path="/grafiquitos" element={<Grafiquitos />} />
+            <Route path="/proyectos" element={<Proyectos />} />
           </Routes>
           <SiteFooter />
         </BrowserRouter>

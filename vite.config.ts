@@ -45,7 +45,13 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,ico,png,jpg,jpeg,svg,woff,woff2}'],
-        navigateFallbackDenylist: [/^\/goal\//, /^\/sitemap\.xml$/, /^\/llms\.txt$/, /^\/robots\.txt$/],
+        navigateFallbackDenylist: [
+          /^\/goal\//,
+          /^\/proyectos$/,
+          /^\/sitemap\.xml$/,
+          /^\/llms\.txt$/,
+          /^\/robots\.txt$/,
+        ],
         runtimeCaching: [
           {
             urlPattern: /^https:\/\/messi\.aws\.porracin\.com\/.*/i,
